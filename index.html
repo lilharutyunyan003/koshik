@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ARTAK SHOES — Արտակի Կոշիկի Խանութ</title>
+    <title>ԱՐՏԱԿԻ ԿՈՇԻԿՆԵՐ — Քայլիր, քանի դեռ կրունկդ չի պոկվել</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts with Armenian support (Noto Sans Armenian & Inter) -->
+    <!-- Google Fonts (Noto Sans Armenian & Inter) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Armenian:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Noto+Sans+Armenian:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -21,12 +21,13 @@
                         sans: ['"Noto Sans Armenian"', 'Inter', 'sans-serif'],
                     },
                     colors: {
-                        cream: '#FAF8F5',
-                        sand: '#F2EDE4',
-                        charcoal: '#1C1917',
-                        cognac: '#A8552E',
-                        cognacDark: '#8A4220',
-                        stone: '#78716C',
+                        banana: '#FEF08A',
+                        tangerine: '#FF5722',
+                        tangerineDark: '#E64A19',
+                        electric: '#6D28D9',
+                        mint: '#10B981',
+                        ink: '#18181B',
+                        paper: '#FFFBEB'
                     }
                 }
             }
@@ -34,15 +35,16 @@
     </script>
 
     <style>
-        /* Custom styles for smooth marquee and micro-interactions */
         body {
-            background-color: #FAF8F5;
-            color: #1C1917;
+            background-color: #FFFBEB;
+            color: #18181B;
             font-family: 'Noto Sans Armenian', 'Inter', sans-serif;
             overflow-x: hidden;
+            background-image: radial-gradient(#FDE047 1.2px, transparent 1.2px);
+            background-size: 24px 24px;
         }
 
-        /* Marquee animation (Վազող տող) */
+        /* Վազող տողի անիմացիա */
         @keyframes marquee {
             0% { transform: translateX(0%); }
             100% { transform: translateX(-50%); }
@@ -51,187 +53,204 @@
         .animate-marquee {
             display: flex;
             width: max-content;
-            animation: marquee 28s linear infinite;
+            animation: marquee 24s linear infinite;
         }
 
         .animate-marquee:hover {
             animation-play-state: paused;
         }
 
-        /* Custom subtle scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #FAF8F5;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #D6D3D1;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #A8552E;
+        /* Թռչող մաշիկի թրթռոց */
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-6deg) translateY(0px); }
+            50% { transform: rotate(8deg) translateY(-4px); }
         }
 
-        /* Card hover zoom */
-        .shoe-card:hover .shoe-img {
-            transform: scale(1.06);
+        .animate-wiggle {
+            animation: wiggle 1.8s ease-in-out infinite;
+        }
+
+        /* Քարտի ցատկ և պտույտ */
+        .funny-card {
+            box-shadow: 6px 6px 0px #18181B;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+
+        .funny-card:hover {
+            transform: translate(-3px, -3px) rotate(-0.8deg);
+            box-shadow: 10px 10px 0px #FF5722;
+        }
+
+        .funny-card:hover .shoe-img {
+            transform: scale(1.08) rotate(2deg);
+        }
+
+        .neo-btn {
+            box-shadow: 4px 4px 0px #18181B;
+            transition: all 0.15s ease;
+        }
+
+        .neo-btn:active {
+            transform: translate(3px, 3px);
+            box-shadow: 1px 1px 0px #18181B;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-cognac selection:text-white">
+<body class="antialiased selection:bg-tangerine selection:text-white">
 
-    <!-- 1. ՎԱԶՈՂ ՏՈՂ ԿԱՐԳԱԽՈՍՈՎ (Top Running Marquee Banner) -->
-    <div class="bg-charcoal text-cream py-2.5 overflow-hidden border-b border-stone-800 relative z-50">
-        <div class="animate-marquee flex items-center whitespace-nowrap text-xs sm:text-sm font-medium tracking-wide">
-            <!-- First half of marquee -->
+    <!-- 1. ՀՈՒՄՈՐԱՅԻՆ ՎԱԶՈՂ ՏՈՂ ԿԱՐԳԱԽՈՍՈՎ -->
+    <div class="bg-ink text-banana py-3 overflow-hidden border-b-4 border-tangerine relative z-50">
+        <div class="animate-marquee flex items-center whitespace-nowrap text-xs sm:text-sm font-black tracking-wide uppercase">
             <div class="flex items-center space-x-8 px-4">
                 <span class="flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-cognac inline-block"></span>
-                    ՔԱՅԼԻՐ ՎՍՏԱՀ, ԸՆՏՐԻՐ ԼԱՎԱԳՈՒՅՆԸ — ԲԱՐՁՐՈՐԱԿ ԿՈՇԻԿՆԵՐ ՅՈՒՐԱՔԱՆՉՅՈՒՐ ՃԱՇԱԿԻ ԵՎ ՈՃԻ ՀԱՄԱՐ
+                    🚀 ՔԱՅԼԻՐ ԷՆՊԵՍ, ՈՐ ՀԱՐԵՎԱՆԴ ՆԱԽԱՆՁԻՑ ՊԱՅԹԻ (ԿԱՄ ԳՈՆԵ ՉԼՍԻ ՃՌՌՈՑԸ)
                 </span>
-                <span class="text-cognac">✦</span>
-                <span>ԱՆՎՃԱՐ ԱՌԱՔՈՒՄ ԵՐԵՎԱՆՈՒՄ 25,000 ֏-ԻՑ ՍԿՍԱԾ ՊԱՏՎԵՐՆԵՐԻ ԴԵՊՔՈՒՄ</span>
-                <span class="text-cognac">✦</span>
-                <span>ԲՆԱԿԱՆ ԿԱՇԻ ԵՎ ԺԱՄԱՆԱԿԱԿԻՑ ԴԻԶԱՅՆ • ՉԱՓՍԵՐԸ՝ 36-ԻՑ ՄԻՆՉԵՎ 45 ՀԱՄԱՐ</span>
-                <span class="text-cognac">✦</span>
+                <span class="text-tangerine text-lg">★</span>
+                <span>🔥 ԳՆԻՐ ԵՐԿՈՒ ԶՈՒՅԳ, ԵՐՐՈՐԴԻ ՀԱՄԱՐ ԱՂՈԹԻՐ</span>
+                <span class="text-tangerine text-lg">★</span>
+                <span>🧦 ԲՈԼՈՐ ԿՈՇԻԿՆԵՐԸ ՀԱՄԱՏԵՂԵԼԻ ԵՆ ՏԱՏԻԿԻ ԳՈՐԾԱԾ ԲՐԴՅԱ ՆԱՍԿԻՆԵՐԻ ՀԵՏ</span>
+                <span class="text-tangerine text-lg">★</span>
+                <span>🛸 ԱՆՎՃԱՐ ԱՌԱՔՈՒՄ, ԵԹԵ ԱՌԱՔԻՉԸ ՉՄՈԼՈՐՎԻ ՁԵՐ ԲԱԿՈՒՄ</span>
+                <span class="text-tangerine text-lg">★</span>
             </div>
-            <!-- Duplicate half for seamless infinite scroll -->
+            <!-- Կրկնօրինակ անխափան պտույտի համար -->
             <div class="flex items-center space-x-8 px-4" aria-hidden="true">
                 <span class="flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-cognac inline-block"></span>
-                    ՔԱՅԼԻՐ ՎՍՏԱՀ, ԸՆՏՐԻՐ ԼԱՎԱԳՈՒՅՆԸ — ԲԱՐՁՐՈՐԱԿ ԿՈՇԻԿՆԵՐ ՅՈՒՐԱՔԱՆՉՅՈՒՐ ՃԱՇԱԿԻ ԵՎ ՈՃԻ ՀԱՄԱՐ
+                    🚀 ՔԱՅԼԻՐ ԷՆՊԵՍ, ՈՐ ՀԱՐԵՎԱՆԴ ՆԱԽԱՆՁԻՑ ՊԱՅԹԻ (ԿԱՄ ԳՈՆԵ ՉԼՍԻ ՃՌՌՈՑԸ)
                 </span>
-                <span class="text-cognac">✦</span>
-                <span>ԱՆՎՃԱՐ ԱՌԱՔՈՒՄ ԵՐԵՎԱՆՈՒՄ 25,000 ֏-ԻՑ ՍԿՍԱԾ ՊԱՏՎԵՐՆԵՐԻ ԴԵՊՔՈՒՄ</span>
-                <span class="text-cognac">✦</span>
-                <span>ԲՆԱԿԱՆ ԿԱՇԻ ԵՎ ԺԱՄԱՆԱԿԱԿԻՑ ԴԻԶԱՅՆ • ՉԱՓՍԵՐԸ՝ 36-ԻՑ ՄԻՆՉԵՎ 45 ՀԱՄԱՐ</span>
-                <span class="text-cognac">✦</span>
+                <span class="text-tangerine text-lg">★</span>
+                <span>🔥 ԳՆԻՐ ԵՐԿՈՒ ԶՈՒՅԳ, ԵՐՐՈՐԴԻ ՀԱՄԱՐ ԱՂՈԹԻՐ</span>
+                <span class="text-tangerine text-lg">★</span>
+                <span>🧦 ԲՈԼՈՐ ԿՈՇԻԿՆԵՐԸ ՀԱՄԱՏԵՂԵԼԻ ԵՆ ՏԱՏԻԿԻ ԳՈՐԾԱԾ ԲՐԴՅԱ ՆԱՍԿԻՆԵՐԻ ՀԵՏ</span>
+                <span class="text-tangerine text-lg">★</span>
+                <span>🛸 ԱՆՎՃԱՐ ԱՌԱՔՈՒՄ, ԵԹԵ ԱՌԱՔԻՉԸ ՉՄՈԼՈՐՎԻ ՁԵՐ ԲԱԿՈՒՄ</span>
+                <span class="text-tangerine text-lg">★</span>
             </div>
         </div>
     </div>
 
-    <!-- 2. ԳԼԽԱՎՈՐ ՄԵՆՅՈՒ ԵՎ ՀԵՂԻՆԱԿԱՅԻՆ ԼՈԳՈ (Header & Custom SVG Logo) -->
-    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-stone-200/80 transition-all">
+    <!-- 2. ԳԼԽԱՎՈՐ ՄԵՆՅՈՒ ԵՎ ԹՌՉՈՂ ՄԱՇԻԿԻ ԼՈԳՈ -->
+    <header class="sticky top-0 z-40 bg-banana/95 backdrop-blur-md border-b-4 border-ink">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 
-                <!-- Custom Brand Logo (Հեղինակային Լոգո) -->
-                <a href="#" class="flex items-center gap-3.5 group focus:outline-none">
-                    <div class="w-12 h-12 rounded-2xl bg-charcoal flex items-center justify-center shadow-md group-hover:bg-cognac transition-colors duration-300 relative overflow-hidden">
-                        <!-- Custom Sleek Shoe & Monogram 'A' SVG -->
-                        <svg class="w-8 h-8 text-cream" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Stylized Shoe Silhouette forming an 'A' arch -->
-                            <path d="M10 44C10 44 16 44 24 44C32 44 38 44 52 44C55.5 44 57 41.5 56 38.5C55 35.5 50 34 44 32.5C38 31 33 26 29 20C27.5 17.8 25 18 23.5 20L14 35C11.5 38.5 10 41 10 44Z" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <!-- Sole accent line -->
-                            <path d="M9 48.5H55" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>
-                            <!-- Laces / Precision detail -->
-                            <path d="M26 26L31 28M23 30.5L28.5 32.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Ծիծաղելի Լոգո՝ Թռչող Մաշիկով -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-14 h-14 rounded-2xl bg-tangerine border-3 border-ink flex items-center justify-center shadow-[4px_4px_0px_#18181B] group-hover:bg-electric transition-colors">
+                        <!-- Custom Flying Slipper / Shoe with Wings & Eyes SVG -->
+                        <svg class="w-10 h-10 animate-wiggle" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Թևիկ -->
+                            <path d="M18 32C10 24 6 14 14 12C20 10 26 20 28 26" fill="#FFFFFF" stroke="#18181B" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M14 38C8 34 6 26 12 24" fill="#FEF08A" stroke="#18181B" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Թռչող կոշիկի մարմին -->
+                            <path d="M16 54C16 46 24 42 34 42L42 30C45 26 52 28 53 33L55 43C64 44 70 48 70 54C70 59 64 62 54 62H24C18 62 16 58 16 54Z" fill="#FEF08A" stroke="#18181B" stroke-width="3.5" stroke-linejoin="round"/>
+                            <!-- Կրակոտ ներբան -->
+                            <path d="M15 58H70" stroke="#FF5722" stroke-width="4" stroke-linecap="round"/>
+                            <!-- Զարմացած աչքեր -->
+                            <circle cx="54" cy="48" r="4.5" fill="white" stroke="#18181B" stroke-width="2"/>
+                            <circle cx="55.5" cy="48" r="2" fill="#18181B"/>
+                            <circle cx="62" cy="49" r="3.5" fill="white" stroke="#18181B" stroke-width="2"/>
+                            <circle cx="63" cy="49" r="1.5" fill="#18181B"/>
                         </svg>
                     </div>
                     <div class="flex flex-col">
-                        <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-charcoal leading-none">
-                            ARTAK <span class="text-cognac font-semibold">SHOES</span>
+                        <span class="text-xl sm:text-2xl font-black tracking-tight text-ink leading-none uppercase">
+                            ԱՐՏԱԿԻ <span class="text-tangerine">ԿՈՇԻԿՆԵՐ</span>
                         </span>
-                        <span class="text-[11px] sm:text-xs text-stone font-medium tracking-wider mt-1">
-                            ԱՐՏԱԿԻ ԿՈՇԻԿԻ ԽԱՆՈՒԹ
+                        <span class="text-[11px] sm:text-xs text-ink/80 font-extrabold tracking-wider mt-1">
+                            ARTAK'S SHOES • ՈՏՔԻԴ ՓՐԿՈՒԹՅՈՒՆԸ
                         </span>
                     </div>
                 </a>
 
-                <!-- Desktop Navigation -->
-                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-charcoal/80">
-                    <a href="#catalog" onclick="setCategoryFilter('Բոլորը')" class="hover:text-cognac transition-colors">Տեսականի</a>
-                    <a href="#catalog" onclick="setCategoryFilter('Դասական')" class="hover:text-cognac transition-colors">Դասական</a>
-                    <a href="#catalog" onclick="setCategoryFilter('Սպորտային')" class="hover:text-cognac transition-colors">Սպորտային</a>
-                    <a href="#catalog" onclick="setCategoryFilter('Ամենօրյա')" class="hover:text-cognac transition-colors">Ամենօրյա</a>
-                    <a href="#about" class="hover:text-cognac transition-colors">Մեր մասին</a>
+                <!-- Նավիգացիա -->
+                <nav class="hidden md:flex items-center space-x-6 text-sm font-black text-ink">
+                    <a href="#catalog" onclick="setCategoryFilter('Բոլորը')" class="hover:text-tangerine transition-colors">Ամբողջ տեսականին</a>
+                    <a href="#catalog" onclick="setCategoryFilter('Դասական ճռռան')" class="hover:text-tangerine transition-colors">Ճռռան դասական</a>
+                    <a href="#catalog" onclick="setCategoryFilter('Վազքի հրթիռ')" class="hover:text-tangerine transition-colors">Վազքի հրթիռ</a>
+                    <a href="#catalog" onclick="setCategoryFilter('Տնային տապչկա')" class="hover:text-tangerine transition-colors">Տնային տապչկա</a>
                 </nav>
 
-                <!-- Right Actions: Size Guide & Cart -->
-                <div class="flex items-center gap-2 sm:gap-4">
-                    <button onclick="toggleSizeGuideModal()" class="hidden sm:flex items-center gap-1.5 text-xs font-semibold text-charcoal bg-sand hover:bg-stone-200/80 px-3.5 py-2.5 rounded-xl transition-colors">
-                        <i data-lucide="ruler" class="w-4 h-4 text-cognac"></i>
-                        <span>Չափսերի աղյուսակ</span>
+                <!-- Աջ կողմի կոճակներ -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="toggleSizeGuideModal()" class="neo-btn hidden sm:flex items-center gap-1.5 text-xs font-black text-ink bg-white hover:bg-mint hover:text-white px-3.5 py-2.5 rounded-xl border-2 border-ink">
+                        <span>📏 Չափսերի գուշակություն</span>
                     </button>
 
-                    <button onclick="toggleCartDrawer()" class="relative flex items-center gap-2 bg-charcoal hover:bg-cognac text-cream px-4 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition-all duration-300">
+                    <button onclick="toggleCartDrawer()" class="neo-btn relative flex items-center gap-2 bg-tangerine hover:bg-electric text-white px-4 py-2.5 rounded-xl text-sm font-black border-2 border-ink">
                         <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-                        <span class="hidden sm:inline">Զամբյուղ</span>
-                        <span id="cart-badge" class="bg-cognac text-white text-xs font-bold px-2 py-0.5 rounded-full border border-cream/20 transition-transform">0</span>
+                        <span class="hidden sm:inline">Տոպրակ</span>
+                        <span id="cart-badge" class="bg-banana text-ink text-xs font-black px-2 py-0.5 rounded-full border-2 border-ink">0</span>
                     </button>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- 3. ԳԼԽԱՎՈՐ ԲԱԺԻՆ (Hero Section) -->
-    <section class="relative overflow-hidden bg-sand/60 border-b border-stone-200/70">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-24">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+    <!-- 3. ԳԼԽԱՎՈՐ ՀՈՒՄՈՐԱՅԻՆ ԲԱԺԻՆ (HERO) -->
+    <section class="relative overflow-hidden border-b-4 border-ink bg-white/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 
-                <!-- Left Text Column -->
-                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-stone-200 shadow-xs text-xs font-semibold text-cognac">
-                        <span class="w-2 h-2 rounded-full bg-cognac animate-pulse"></span>
-                        <span>ՆՈՐ ՀԱՎԱՔԱԾՈՒ • ԲԱՐՁՐ ՈՐԱԿ ԵՎ ՀԱՐՄԱՐԱՎԵՏՈՒԹՅՈՒՆ</span>
+                <!-- Ձախ տեքստային հատված -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-banana border-2 border-ink shadow-[3px_3px_0px_#18181B] text-xs font-black text-ink">
+                        <span>🏆 ԱՐՏԱԿԸ ԵՐԱՇԽԱՎՈՐՈՒՄ Է՝ ՈՏՔԴ ՀԱՍՏԱՏ ԿՄՏՆԻ ՄԵՋԸ</span>
                     </div>
 
-                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-charcoal tracking-tight leading-[1.15]">
-                        Քայլիր վստահ, ընտրիր <span class="text-cognac underline decoration-cognac/30 decoration-4 underline-offset-8">քո ոճին</span> համապատասխան կոշիկը
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-ink tracking-tight leading-[1.12]">
+                        Կոշիկներ, որոնցով <span class="bg-tangerine text-white px-2.5 py-0.5 rounded-xl inline-block -rotate-1 border-2 border-ink">քայլելը</span> դառնում է իսկական արկած
                     </h1>
 
-                    <p class="text-base sm:text-lg text-stone max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                        Արտակի կոշիկի խանութում ներկայացված են տարբեր ձևերի, ոճերի և չափսերի (36-45 համարներ) կոշիկներ՝ պատրաստված բնական կաշվից և ժամանակակից նյութերից։
+                    <p class="text-base sm:text-lg text-ink/80 font-semibold max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Հոգնե՞լ ես ձանձրալի տուֆլիներից։ <strong>Արտակի Կոշիկներում</strong> կգտնես 36-ից մինչև 45 համարի ամենաանհավանական մոդելները՝ սկսած հարսանիքի «տանջող» դասականից մինչև տատիկի բրդյա նասկիով բասանոշկա։
                     </p>
 
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
-                        <a href="#catalog" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-charcoal hover:bg-cognac text-cream font-semibold text-sm sm:text-base shadow-lg shadow-charcoal/10 transition-all flex items-center justify-center gap-2">
-                            <span>Ընտրել կոշիկ</span>
-                            <i data-lucide="arrow-down-right" class="w-5 h-5"></i>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#catalog" class="neo-btn w-full sm:w-auto px-7 py-4 rounded-2xl bg-tangerine hover:bg-tangerineDark text-white font-black text-base border-2 border-ink flex items-center justify-center gap-2">
+                            <span>👟 Ընտրել իմ զույգը</span>
                         </a>
-                        <button onclick="toggleSizeGuideModal()" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white hover:bg-stone-100 text-charcoal border border-stone-200 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2">
-                            <i data-lucide="ruler" class="w-4 h-4 text-cognac"></i>
-                            <span>Ինչպե՞ս ընտրել համարը</span>
+                        <button onclick="toggleSizeGuideModal()" class="neo-btn w-full sm:w-auto px-6 py-4 rounded-2xl bg-banana hover:bg-yellow-300 text-ink border-2 border-ink font-black text-base flex items-center justify-center gap-2">
+                            <span>🦶 Որոշել ոտքիս համարը</span>
                         </button>
                     </div>
 
-                    <!-- Trust badges -->
-                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-stone-200/80 max-w-lg mx-auto lg:mx-0">
-                        <div>
-                            <p class="text-xl sm:text-2xl font-extrabold text-charcoal">36–45</p>
-                            <p class="text-xs text-stone mt-0.5">Բոլոր համարները</p>
+                    <!-- Զվարճալի փաստեր -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-4 max-w-xl mx-auto lg:mx-0">
+                        <div class="bg-paper p-3 rounded-2xl border-2 border-ink shadow-[3px_3px_0px_#18181B]">
+                            <p class="text-xl sm:text-2xl font-black text-tangerine">36–45</p>
+                            <p class="text-xs font-bold text-ink">Մոխրոտիկից մինչև Ետի</p>
                         </div>
-                        <div>
-                            <p class="text-xl sm:text-2xl font-extrabold text-charcoal">100%</p>
-                            <p class="text-xs text-stone mt-0.5">Որակի երաշխիք</p>
+                        <div class="bg-paper p-3 rounded-2xl border-2 border-ink shadow-[3px_3px_0px_#18181B]">
+                            <p class="text-xl sm:text-2xl font-black text-electric">99.9%</p>
+                            <p class="text-xs font-bold text-ink">Հարևանի նախանձ</p>
                         </div>
-                        <div>
-                            <p class="text-xl sm:text-2xl font-extrabold text-charcoal">24 ժ</p>
-                            <p class="text-xs text-stone mt-0.5">Արագ առաքում</p>
+                        <div class="bg-paper p-3 rounded-2xl border-2 border-ink shadow-[3px_3px_0px_#18181B]">
+                            <p class="text-xl sm:text-2xl font-black text-mint">0 րոպե</p>
+                            <p class="text-xs font-bold text-ink">Արտակի համբերությունը</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Featured Showcase Card -->
-                <div class="lg:col-span-6 relative">
-                    <div class="relative rounded-3xl overflow-hidden bg-white p-4 sm:p-6 shadow-xl border border-stone-200/60">
-                        <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-sand relative">
-                            <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1200&q=80" 
-                                 onerror="this.src='https://placehold.co/800x600/F2EDE4/1C1917?text=ARTAK+SHOES'"
-                                 alt="Արտակի Կոշիկի Խանութ - Հավաքածու" 
-                                 class="w-full h-full object-cover object-center">
-                            
-                            <!-- Floating interactive badge -->
-                            <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-stone-100 flex items-center gap-4">
-                                <div class="w-11 h-11 rounded-xl bg-cognac/10 text-cognac flex items-center justify-center shrink-0">
-                                    <i data-lucide="sparkles" class="w-6 h-6"></i>
-                                </div>
-                                <div>
-                                    <p class="text-xs font-bold text-cognac uppercase tracking-wider">Ընտրության ազատություն</p>
-                                    <p class="text-sm font-bold text-charcoal">5+ կոշիկի ձևեր և 10 չափսեր</p>
-                                </div>
+                <!-- Աջ հումորային պաստառ -->
+                <div class="lg:col-span-5">
+                    <div class="bg-banana rounded-3xl p-4 sm:p-5 border-4 border-ink shadow-[10px_10px_0px_#18181B] rotate-1">
+                        <div class="aspect-[4/3] rounded-2xl overflow-hidden border-3 border-ink bg-white relative">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=80" 
+                                 onerror="this.src='https://placehold.co/800x600/FEF08A/18181B?text=ARTAK%27S+SHOES'"
+                                 alt="Արտակի Կոշիկներ" 
+                                 class="w-full h-full object-cover">
+                            <div class="absolute top-3 right-3 bg-tangerine text-white text-xs font-black px-3 py-1.5 rounded-full border-2 border-ink shadow-md -rotate-3">
+                                🔥 ԱՐՏԱԿԻ ՖԱՎՈՐԻՏԸ
                             </div>
+                        </div>
+                        <div class="mt-4 bg-white p-3.5 rounded-2xl border-2 border-ink flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-black text-electric uppercase">Հատուկ առաջարկ</p>
+                                <p class="text-sm font-black text-ink">Ձախ կոշիկը գնելիս՝ աջը նվեր*</p>
+                                <p class="text-[10px] text-ink/60 font-bold">*Արտակը կատակում է, երկուսի համար էլ վճարում ես</p>
+                            </div>
+                            <span class="text-3xl">😂</span>
                         </div>
                     </div>
                 </div>
@@ -240,437 +259,386 @@
         </div>
     </section>
 
-    <!-- 4. ՖԻԼՏՐԵՐ ԵՎ ՏԵՍԱԿԱՆԻ (Interactive Filters: Shapes/Categories & Sizes/Numbers) -->
-    <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <!-- 4. ԻՆՏԵՐԱԿՏԻՎ ՖԻԼՏՐԵՐ ԵՎ ԾԻԾԱՂԵԼԻ ՏԵՍԱԿԱՆԻ -->
+    <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
         
-        <!-- Section Header & Search -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <!-- Վերնագիր և Որոնում -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
             <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-cognac">Տեսականի և Ֆիլտրեր</span>
-                <h2 class="text-2xl sm:text-4xl font-extrabold text-charcoal mt-1">Ընտրեք կոշիկի ձևը և համարը</h2>
+                <span class="inline-block bg-electric text-white text-xs font-black uppercase px-3 py-1 rounded-lg border-2 border-ink mb-2">
+                    Ընտրության սրահ
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black text-ink">Ընտրիր կոշիկի ձևն ու համարը</h2>
             </div>
 
-            <!-- Search Input -->
             <div class="relative w-full md:w-80">
-                <i data-lucide="search" class="w-4 h-4 text-stone absolute left-4 top-1/2 -translate-y-1/2"></i>
-                <input type="text" id="search-input" placeholder="Որոնել մոդել կամ գույն..." 
+                <i data-lucide="search" class="w-4 h-4 text-ink absolute left-4 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="search-input" placeholder="Որոնել (օր.՝ ծիրանի կորիզ, տապչկա)..." 
                        oninput="applyFilters()"
-                       class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-stone-200 text-sm text-charcoal placeholder:text-stone focus:outline-none focus:border-cognac focus:ring-2 focus:ring-cognac/15 transition-all">
+                       class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border-2 border-ink text-sm font-bold text-ink placeholder:text-ink/50 shadow-[4px_4px_0px_#18181B] focus:outline-none focus:bg-banana/30">
             </div>
         </div>
 
-        <!-- Filter Control Panel -->
-        <div class="bg-white rounded-3xl p-5 sm:p-7 border border-stone-200/80 shadow-xs mb-10 space-y-6">
+        <!-- Ֆիլտրերի վահանակ -->
+        <div class="bg-white rounded-3xl p-5 sm:p-7 border-3 border-ink shadow-[8px_8px_0px_#18181B] mb-12 space-y-6">
             
-            <!-- Filter Row 1: Կոշիկի Ձևերը (Categories / Styles) -->
+            <!-- 1. Կոշիկի Ձևերը -->
             <div>
-                <div class="flex items-center justify-between mb-3">
-                    <label class="text-xs font-bold uppercase tracking-wider text-stone flex items-center gap-1.5">
-                        <i data-lucide="layers" class="w-3.5 h-3.5 text-cognac"></i>
-                        <span>Կոշիկի ձևը և ոճը</span>
-                    </label>
-                </div>
-                <div id="category-filters" class="flex flex-wrap gap-2">
-                    <!-- Rendered dynamically via JS -->
+                <label class="text-xs font-black uppercase tracking-wider text-ink flex items-center gap-1.5 mb-3">
+                    <span>🎭 Ինչպիսի՞ տրամադրության կոշիկ ես ուզում (Ձևը)</span>
+                </label>
+                <div id="category-filters" class="flex flex-wrap gap-2.5">
+                    <!-- JS-ով լրացվող կոճակներ -->
                 </div>
             </div>
 
-            <div class="border-t border-stone-100"></div>
+            <div class="border-t-2 border-dashed border-ink/20"></div>
 
-            <!-- Filter Row 2: Կոշիկի Համարները (Sizes 36-45) & Gender/Season -->
+            <!-- 2. Կոշիկի Համարները (36-45) -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 <div class="lg:col-span-8">
                     <div class="flex items-center justify-between mb-3">
-                        <label class="text-xs font-bold uppercase tracking-wider text-stone flex items-center gap-1.5">
-                            <i data-lucide="hash" class="w-3.5 h-3.5 text-cognac"></i>
-                            <span>Ընտրեք կոշիկի համարը (Չափսը)</span>
+                        <label class="text-xs font-black uppercase tracking-wider text-ink">
+                            <span>🦶 Ընտրիր ոտքիդ համարը (36-ից 45)</span>
                         </label>
-                        <button id="clear-size-btn" onclick="setSizeFilter(null)" class="hidden text-xs font-semibold text-cognac hover:underline">
-                            Մաքրել համարը
+                        <button id="clear-size-btn" onclick="setSizeFilter(null)" class="hidden text-xs font-black text-tangerine underline">
+                            Մաքրել համարը ✖
                         </button>
                     </div>
                     <div id="size-filters" class="flex flex-wrap gap-2">
-                        <!-- Rendered dynamically via JS (36 to 45) -->
+                        <!-- JS-ով լրացվող համարներ -->
                     </div>
                 </div>
 
-                <!-- Sort & Reset -->
-                <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col justify-between gap-3">
-                    <div>
-                        <label for="sort-select" class="text-xs font-bold uppercase tracking-wider text-stone block mb-2">Դասավորել ըստ</label>
-                        <select id="sort-select" onchange="applyFilters()" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-stone-200 text-sm font-medium text-charcoal focus:outline-none focus:border-cognac">
-                            <option value="featured">Առաջարկվող մոդելներ</option>
-                            <option value="price-asc">Գինը՝ ցածրից բարձր</option>
-                            <option value="price-desc">Գինը՝ բարձրից ցածր</option>
-                        </select>
-                    </div>
+                <!-- Դասավորում -->
+                <div class="lg:col-span-4">
+                    <label for="sort-select" class="text-xs font-black uppercase tracking-wider text-ink block mb-2">💰 Դասավորել գրպանիդ համեմատ</label>
+                    <select id="sort-select" onchange="applyFilters()" class="w-full px-4 py-3 rounded-xl bg-banana border-2 border-ink text-sm font-black text-ink shadow-[3px_3px_0px_#18181B] focus:outline-none">
+                        <option value="featured">Արտակի խորհուրդ տվածները</option>
+                        <option value="price-asc">Գինը՝ էժանից թանկ (Խնայող)</option>
+                        <option value="price-desc">Գինը՝ թանկից էժան (Հարուստ)</option>
+                    </select>
                 </div>
             </div>
 
-            <!-- Active Filter Status Bar -->
-            <div class="pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3 text-xs text-stone">
-                <p id="results-count" class="font-medium text-charcoal">Ցուցադրված է 8 մոդել</p>
-                <button onclick="resetAllFilters()" class="inline-flex items-center gap-1.5 font-semibold text-cognac hover:text-cognacDark transition-colors">
-                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                    <span>Վերականգնել բոլոր ֆիլտրերը</span>
+            <!-- Ստատուսի տող -->
+            <div class="pt-3 border-t-2 border-ink/10 flex flex-wrap items-center justify-between gap-3 text-xs font-black">
+                <p id="results-count" class="text-electric text-sm">Գտնվել է 8 զավեշտալի զույգ</p>
+                <button onclick="resetAllFilters()" class="inline-flex items-center gap-1.5 text-tangerine hover:underline">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span>Բերել բոլոր կոշիկները հետ</span>
                 </button>
             </div>
         </div>
 
-        <!-- Product Grid -->
-        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
-            <!-- Shoe cards populated via JavaScript -->
+        <!-- Ապրանքների ցանց -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+            <!-- JS-ով գեներացվող քարտեր -->
         </div>
 
-        <!-- Empty State (if no shoes match filter) -->
-        <div id="empty-state" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-stone-200/80">
-            <div class="w-16 h-16 rounded-2xl bg-sand text-cognac flex items-center justify-center mx-auto mb-4">
-                <i data-lucide="search-x" class="w-8 h-8"></i>
-            </div>
-            <h3 class="text-xl font-bold text-charcoal">Համապատասխան կոշիկ չի գտնվել</h3>
-            <p class="text-sm text-stone max-w-md mx-auto mt-2">
-                Փորձեք փոխել կոշիկի ձևը կամ ընտրել մեկ այլ համար՝ ամբողջ տեսականին տեսնելու համար։
+        <!-- Դատարկ վիճակ -->
+        <div id="empty-state" class="hidden text-center py-16 px-4 bg-white rounded-3xl border-3 border-ink shadow-[8px_8px_0px_#18181B]">
+            <div class="text-6xl mb-4">🙈</div>
+            <h3 class="text-2xl font-black text-ink">Արտակը նման կոշիկ դեռ չի կարել</h3>
+            <p class="text-sm font-bold text-ink/70 max-w-md mx-auto mt-2">
+                Այդ ձևի ու համարի համադրություն չգտնվեց։ Փորձիր ուրիշ համար սեղմել, հաստատ մի բան կսազի։
             </p>
-            <button onclick="resetAllFilters()" class="mt-6 px-6 py-3 rounded-xl bg-charcoal text-cream text-sm font-semibold hover:bg-cognac transition-colors">
-                Ցուցադրել բոլոր կոշիկները
+            <button onclick="resetAllFilters()" class="neo-btn mt-6 px-6 py-3 rounded-xl bg-tangerine text-white text-sm font-black border-2 border-ink">
+                Ցույց տալ բոլորը
             </button>
         </div>
 
     </main>
 
-    <!-- 5. ԽԱՆՈՒԹԻ ԱՌԱՎԵԼՈՒԹՅՈՒՆՆԵՐԸ (About & Craftsmanship Section) -->
-    <section id="about" class="bg-charcoal text-cream py-16 sm:py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="p-6 rounded-3xl bg-white/5 border border-white/10">
-                    <div class="w-12 h-12 rounded-2xl bg-cognac text-white flex items-center justify-center mb-5">
-                        <i data-lucide="award" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="text-lg font-bold mb-2">Բարձրորակ նյութեր</h3>
-                    <p class="text-sm text-stone-300 leading-relaxed">
-                        Յուրաքանչյուր զույգ ընտրվում է հատուկ ուշադրությամբ՝ ապահովելով ոտքի շնչառությունը, ճկունությունը և երկարակեցությունը։
-                    </p>
-                </div>
-
-                <div class="p-6 rounded-3xl bg-white/5 border border-white/10">
-                    <div class="w-12 h-12 rounded-2xl bg-cognac text-white flex items-center justify-center mb-5">
-                        <i data-lucide="footprints" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="text-lg font-bold mb-2">Ճշգրիտ չափսեր (36-45)</h3>
-                    <p class="text-sm text-stone-300 leading-relaxed">
-                        Առաքման ժամանակ կարող եք պատվիրել նաև հարակից երկու համար՝ տեղում փորձելու և ամենահարմարը ընտրելու համար։
-                    </p>
-                </div>
-
-                <div class="p-6 rounded-3xl bg-white/5 border border-white/10">
-                    <div class="w-12 h-12 rounded-2xl bg-cognac text-white flex items-center justify-center mb-5">
-                        <i data-lucide="truck" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="text-lg font-bold mb-2">Արագ առաքում ողջ Հայաստանով</h3>
-                    <p class="text-sm text-stone-300 leading-relaxed">
-                        Երևանում առաքումն իրականացվում է նույն օրը, իսկ մարզեր՝ 1-3 աշխատանքային օրվա ընթացքում։
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 6. ՍՏՈՐԻՆ ՀԱՏՎԱԾ (Footer) -->
-    <footer class="bg-sand border-t border-stone-200 py-12">
+    <!-- 5. ՍՏՈՐԻՆ ՀԱՏՎԱԾ (FOOTER) -->
+    <footer class="bg-ink text-banana border-t-4 border-tangerine py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-charcoal flex items-center justify-center text-cream font-extrabold">A</div>
+                <div class="w-12 h-12 rounded-2xl bg-tangerine border-2 border-banana flex items-center justify-center text-white font-black text-xl">
+                    Ա
+                </div>
                 <div>
-                    <p class="font-extrabold text-charcoal">ARTAK SHOES</p>
-                    <p class="text-xs text-stone">Արտակի Կոշիկի Խանութ • Ք․ Երևան</p>
+                    <p class="font-black text-lg uppercase">ԱՐՏԱԿԻ ԿՈՇԻԿՆԵՐ (ARTAK'S SHOES)</p>
+                    <p class="text-xs text-banana/80 font-bold">Երևան • Ամենաուրախ կոշիկի կետը</p>
                 </div>
             </div>
-            <p class="text-xs text-stone text-center md:text-right">
-                © 2026 ARTAK SHOES. Բոլոր իրավունքները պաշտպանված են։ Կայքը ստեղծված է հարմարավետ գնումների համար։
+            <p class="text-xs text-banana/80 font-bold text-center md:text-right">
+                © 2026 ԱՐՏԱԿԻ ԿՈՇԻԿՆԵՐ։ Ոչ մի կոշիկ ստեղծելու ընթացքում կենդանի չի տուժել, բացի Արտակի նյարդերից։
             </p>
         </div>
     </footer>
 
     <!-- ===================================================================== -->
-    <!-- MODALS & DRAWERS (Quick View, Cart Drawer, Size Guide, Notifications) -->
+    <!-- MODALS & DRAWERS -->
     <!-- ===================================================================== -->
 
-    <!-- A. Product Quick View Modal (Մանրամասն դիտում և համարի ընտրություն) -->
-    <div id="quick-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-xs">
-        <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-stone-200 animate-fade-in relative max-h-[92vh] overflow-y-auto">
-            <button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-charcoal hover:text-white text-charcoal flex items-center justify-center shadow-md transition-colors">
-                <i data-lucide="x" class="w-5 h-5"></i>
+    <!-- A. Quick View Modal -->
+    <div id="quick-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/70 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden border-4 border-ink shadow-[12px_12px_0px_#FEF08A] relative max-h-[92vh] overflow-y-auto">
+            <button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-banana hover:bg-tangerine hover:text-white text-ink border-2 border-ink flex items-center justify-center font-black transition-colors">
+                ✕
             </button>
-
             <div id="quick-view-content" class="grid grid-cols-1 md:grid-cols-2">
                 <!-- Populated dynamically -->
             </div>
         </div>
     </div>
 
-    <!-- B. Shopping Cart Slide-out Drawer (Գնումների Զամբյուղ) -->
-    <div id="cart-drawer-backdrop" onclick="toggleCartDrawer()" class="fixed inset-0 z-50 hidden bg-charcoal/50 backdrop-blur-xs transition-opacity"></div>
-    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
-        <!-- Cart Header -->
-        <div class="p-6 border-b border-stone-200 flex items-center justify-between bg-cream">
-            <div class="flex items-center gap-2.5">
-                <i data-lucide="shopping-bag" class="w-5 h-5 text-cognac"></i>
-                <h3 class="text-lg font-extrabold text-charcoal">Ձեր զամբյուղը</h3>
+    <!-- B. Shopping Cart Drawer (Տոպրակ) -->
+    <div id="cart-drawer-backdrop" onclick="toggleCartDrawer()" class="fixed inset-0 z-50 hidden bg-ink/60 backdrop-blur-xs"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-paper border-l-4 border-ink shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-5 border-b-3 border-ink flex items-center justify-between bg-banana">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">🛍️</span>
+                <h3 class="text-lg font-black text-ink">Արտակի տոպրակը</h3>
             </div>
-            <button onclick="toggleCartDrawer()" class="p-2 rounded-xl hover:bg-stone-200/70 text-charcoal transition-colors">
-                <i data-lucide="x" class="w-5 h-5"></i>
+            <button onclick="toggleCartDrawer()" class="w-9 h-9 rounded-xl bg-white border-2 border-ink font-black hover:bg-tangerine hover:text-white">
+                ✕
             </button>
         </div>
 
-        <!-- Cart Items List -->
-        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
-            <!-- Cart items rendered dynamically -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- Cart items -->
         </div>
 
-        <!-- Cart Footer / Checkout Form -->
-        <div id="cart-footer" class="p-6 border-t border-stone-200 bg-cream space-y-4">
-            <div class="flex items-center justify-between text-sm">
-                <span class="text-stone">Առաքում (Երևան)</span>
-                <span id="cart-shipping" class="font-semibold text-emerald-700">Անվճար</span>
+        <div id="cart-footer" class="p-5 border-t-3 border-ink bg-white space-y-3.5">
+            <div class="flex items-center justify-between text-xs font-black">
+                <span class="text-ink/70">Առաքիչի թեյավճար / ճանապարհածախս</span>
+                <span id="cart-shipping" class="text-mint">Անվճար 🛵</span>
             </div>
-            <div class="flex items-center justify-between text-lg font-extrabold text-charcoal">
-                <span>Ընդհանուր գումար</span>
-                <span id="cart-total">0 ֏</span>
-            </div>
-
-            <!-- Simple Quick Order Inputs -->
-            <div class="space-y-2.5 pt-2">
-                <input type="text" id="customer-name" placeholder="Ձեր անունը" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-cognac">
-                <input type="tel" id="customer-phone" placeholder="Հեռախոսահամար (օր. 099 12 34 56)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-cognac">
-                <input type="text" id="customer-address" placeholder="Առաքման հասցե" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-cognac">
+            <div class="flex items-center justify-between text-lg font-black text-ink">
+                <span>Ընդհանուր հաշիվը</span>
+                <span id="cart-total" class="text-tangerine">0 ֏</span>
             </div>
 
-            <button onclick="submitOrder()" class="w-full py-3.5 rounded-2xl bg-cognac hover:bg-cognacDark text-white font-bold text-sm shadow-lg shadow-cognac/20 transition-all flex items-center justify-center gap-2">
-                <span>Հաստատել պատվերը</span>
-                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <div class="space-y-2 pt-1">
+                <input type="text" id="customer-name" placeholder="Անունդ (որ Արտակը իմանա ում ուղարկի)" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border-2 border-ink text-xs font-bold focus:outline-none focus:bg-banana/30">
+                <input type="tel" id="customer-phone" placeholder="Հեռախոսահամար (099 XX XX XX)" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border-2 border-ink text-xs font-bold focus:outline-none focus:bg-banana/30">
+                <input type="text" id="customer-address" placeholder="Հասցե (կամ մոտակա խանութի անունը)" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border-2 border-ink text-xs font-bold focus:outline-none focus:bg-banana/30">
+            </div>
+
+            <button onclick="submitOrder()" class="neo-btn w-full py-3.5 rounded-2xl bg-tangerine hover:bg-electric text-white font-black text-sm border-2 border-ink flex items-center justify-center gap-2">
+                <span>🚀 Ուղարկել Արտակին</span>
             </button>
         </div>
     </aside>
 
-    <!-- C. Size Guide Modal (Չափսերի Աղյուսակ) -->
-    <div id="size-guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-xs">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-stone-200 relative">
-            <button onclick="toggleSizeGuideModal()" class="absolute top-5 right-5 p-2 rounded-full hover:bg-stone-100 text-charcoal">
-                <i data-lucide="x" class="w-5 h-5"></i>
+    <!-- C. Funny Size Guide Modal (Չափսերի գուշակություն) -->
+    <div id="size-guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/70 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 border-4 border-ink shadow-[10px_10px_0px_#FF5722] relative max-h-[90vh] overflow-y-auto">
+            <button onclick="toggleSizeGuideModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-banana border-2 border-ink font-black hover:bg-tangerine hover:text-white">
+                ✕
             </button>
-            <div class="flex items-center gap-2.5 text-cognac mb-2">
-                <i data-lucide="ruler" class="w-5 h-5"></i>
-                <span class="text-xs font-bold uppercase tracking-wider">Ուղեցույց</span>
-            </div>
-            <h3 class="text-2xl font-extrabold text-charcoal mb-2">Կոշիկի համարների աղյուսակ</h3>
-            <p class="text-xs text-stone mb-5">Չափեք Ձեր ոտնաթաթի երկարությունը սանտիմետրերով՝ ճիշտ համարն ընտրելու համար։</p>
+            <span class="inline-block bg-electric text-white text-xs font-black px-3 py-1 rounded-lg border-2 border-ink mb-2">
+                ԳԻՏԱԿԱՆ ՀԵՏԱԶՈՏՈՒԹՅՈՒՆ
+            </span>
+            <h3 class="text-2xl font-black text-ink mb-1">Արտակի չափսերի աղյուսակ</h3>
+            <p class="text-xs font-bold text-ink/70 mb-4">Եթե քանոն չունես, համեմատիր ոտքդ հացի կամ հեռախոսի հետ։</p>
 
-            <div class="overflow-hidden rounded-2xl border border-stone-200">
-                <table class="w-full text-sm text-left">
-                    <thead class="bg-sand text-charcoal font-bold text-xs uppercase">
+            <div class="overflow-hidden rounded-2xl border-2 border-ink">
+                <table class="w-full text-xs sm:text-sm text-left">
+                    <thead class="bg-banana text-ink font-black border-b-2 border-ink">
                         <tr>
-                            <th class="py-3 px-4">Համար (EU)</th>
-                            <th class="py-3 px-4">Ոտնաթաթ (սմ)</th>
-                            <th class="py-3 px-4">Համար (EU)</th>
-                            <th class="py-3 px-4">Ոտնաթաթ (սմ)</th>
+                            <th class="py-2.5 px-3">Համար</th>
+                            <th class="py-2.5 px-3">Սմ</th>
+                            <th class="py-2.5 px-3">Արտակի բնութագիրը</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-stone-100 text-charcoal">
-                        <tr><td class="py-2.5 px-4 font-bold">36</td><td class="py-2.5 px-4 text-stone">23.0 սմ</td><td class="py-2.5 px-4 font-bold">41</td><td class="py-2.5 px-4 text-stone">26.0 սմ</td></tr>
-                        <tr><td class="py-2.5 px-4 font-bold">37</td><td class="py-2.5 px-4 text-stone">23.5 սմ</td><td class="py-2.5 px-4 font-bold">42</td><td class="py-2.5 px-4 text-stone">26.7 սմ</td></tr>
-                        <tr><td class="py-2.5 px-4 font-bold">38</td><td class="py-2.5 px-4 text-stone">24.2 սմ</td><td class="py-2.5 px-4 font-bold">43</td><td class="py-2.5 px-4 text-stone">27.3 սմ</td></tr>
-                        <tr><td class="py-2.5 px-4 font-bold">39</td><td class="py-2.5 px-4 text-stone">24.8 սմ</td><td class="py-2.5 px-4 font-bold">44</td><td class="py-2.5 px-4 text-stone">28.0 սմ</td></tr>
-                        <tr><td class="py-2.5 px-4 font-bold">40</td><td class="py-2.5 px-4 text-stone">25.5 սմ</td><td class="py-2.5 px-4 font-bold">45</td><td class="py-2.5 px-4 text-stone">28.7 սմ</td></tr>
+                    <tbody class="divide-y-2 divide-ink/10 font-bold text-ink">
+                        <tr><td class="py-2 px-3 font-black text-tangerine">36</td><td class="py-2 px-3">23.0</td><td class="py-2 px-3">Տիկնիկային թաթիկ 🎀</td></tr>
+                        <tr><td class="py-2 px-3 font-black text-tangerine">37</td><td class="py-2 px-3">23.5</td><td class="py-2 px-3">Բալետի պարուհու երազանք 🩰</td></tr>
+                        <tr><td class="py-2 px-3 font-black text-tangerine">38</td><td class="py-2 px-3">24.2</td><td class="py-2 px-3">Մոխրոտիկի երազանք 👑</td></tr>
+                        <tr><td class="py-2 px-3 font-black text-tangerine">39</td><td class="py-2 px-3">24.8</td><td class="py-2 px-3">Ոսկե միջին, միշտ վերջանում է 🏃‍♀️</td></tr>
+                        <tr><td class="py-2 px-3 font-black text-tangerine">40</td><td class="py-2 px-3">25.5</td><td class="py-2 px-3">Ունիվերսալ զինվոր 🎖️</td></tr>
+                        <tr><td class="py-2 px-3 font-black text-tangerine">41</td><td class="py-2 px-3">26.0</td><td class="py-2 px-3">Հաստատուն կանգնած քաղաքացի 🧍‍♂️</td></tr>
+                        <tr><td class="py-2 px-3 font-black text-tangerine">42</td><td class="py-2 px-3">26.7</td><td class="py-2 px-3">Հայկական դասական ստանդարտ 🇦🇲</td></tr>
+                        <tr><td class="py-2 px-3 font-black text-tangerine">43</td><td class="py-2 px-3">27.3</td><td class="py-2 px-3">Ասֆալտ ճզմող հզորություն 💪</td></tr>
+                        <tr><td class="py-2 px-3 font-black text-tangerine">44</td><td class="py-2 px-3">28.0</td><td class="py-2 px-3">Լողալու լաստեր առանց ծովի 🏊‍♂️</td></tr>
+                        <tr><td class="py-2 px-3 font-black text-tangerine">45</td><td class="py-2 px-3">28.7</td><td class="py-2 px-3">Թիավարման նավակ (Երկտեղանի) 🚣‍♂️</td></tr>
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
 
-    <!-- D. Custom Toast Message Box (Ծանուցումների պատուհան — առանց alert()-ի) -->
-    <div id="toast-box" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-charcoal text-cream px-5 py-3.5 rounded-2xl shadow-xl border border-stone-700 flex items-center gap-3 text-sm font-medium">
-            <span id="toast-icon" class="w-6 h-6 rounded-full bg-cognac text-white flex items-center justify-center shrink-0">
-                <i data-lucide="check" class="w-3.5 h-3.5"></i>
-            </span>
-            <span id="toast-message">Ավելացվեց զամբյուղում</span>
+    <!-- D. Toast Message Box -->
+    <div id="toast-box" class="fixed bottom-6 right-6 z-50 transform translate-y-28 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-ink text-banana px-5 py-3.5 rounded-2xl border-3 border-tangerine shadow-[6px_6px_0px_#FF5722] flex items-center gap-3 text-sm font-black">
+            <span class="text-xl">🎉</span>
+            <span id="toast-message">Ավելացվեց տոպրակում</span>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- APPLICATION LOGIC (JavaScript) -->
+    <!-- JAVASCRIPT LOGIC -->
     <!-- ===================================================================== -->
     <script>
-        // 1. Կոշիկների տվյալների բազա (Տարբեր ձևեր, համարներ, գույներ և գներ)
         const SHOES_DATA = [
             {
                 id: 1,
-                name: "Milano Classic Oxford",
-                category: "Դասական",
-                material: "Բնական հորթի կաշի",
-                colorName: "Շագանակագույն (Cognac)",
+                name: "Հարսանիքի տանջող տուֆլի",
+                category: "Դասական ճռռան",
+                material: "Երկաթբետոնե փայլուն կաշի",
+                colorName: "Խորովածի շագանակագույն",
                 colorHex: "#8B4513",
                 price: 38000,
                 sizes: [40, 41, 42, 43, 44, 45],
-                badge: "Բեսթսելլեր",
+                badge: "Քավորի ընտրություն",
                 image: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=80",
-                description: "Նրբագեղ դասական օքսֆորդներ՝ նախատեսված գործնական հանդիպումների և հանդիսավոր առիթների համար։ Փափուկ ներբանը ապահովում է հարմարավետություն ողջ օրվա ընթացքում։"
+                description: "Այնքան փայլուն է, որ կարող ես մեջը սափրվել։ Առաջին 2 ժամը դու ես իրեն հագնում, մնացած 5 ժամը՝ ինքն է քեզ տանջում։ Ճռռոցը՝ անվճար բոնուս։"
             },
             {
                 id: 2,
-                name: "Yerevan Urban Runner",
-                category: "Սպորտային",
-                material: "Շնչող ցանց և զամշ",
-                colorName: "Սպիտակ / Մոխրագույն",
-                colorHex: "#E5E7EB",
+                name: "Ծիրանի կորիզով սպորտային",
+                category: "Վազքի հրթիռ",
+                material: "Օդափոխվող ցանց + մաքուր էնտուզիազմ",
+                colorName: "Կրակոտ կարմիր",
+                colorHex: "#EF4444",
                 price: 29500,
                 sizes: [36, 37, 38, 39, 40, 41, 42, 43],
-                badge: "Նորույթ",
+                badge: "Արագացուցիչ",
                 image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
-                description: "Թեթև և ճկուն սպորտային մոդել՝ ամենօրյա ակտիվ քայլքի և վազքի համար։ Հատուկ ամորտիզացնող տակացուն նվազեցնում է ոտքի հոգնածությունը։"
+                description: "Հագնում ես ու ավտոմատ սկսում ես վազել ավտոբուսի հետևից, նույնիսկ եթե քո կանգառը չէ։ Տակացուն փափուկ է, ինչպես տատիկի բլիթը։"
             },
             {
                 id: 3,
-                name: "Ararat Suede Loafer",
-                category: "Ամենօրյա",
-                material: "Բնական զամշ",
-                colorName: "Ավազագույն",
+                name: "Տատիկի բրդյա նասկիով բասանոշկա",
+                category: "Տնային տապչկա",
+                material: "Անմահ զամշ",
+                colorName: "Ավազագույն հանգստություն",
                 colorHex: "#D2B48C",
-                price: 32000,
+                price: 24000,
                 sizes: [39, 40, 41, 42, 43, 44],
-                badge: null,
+                badge: "Հիթ 2026",
                 image: "https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=80",
-                description: "Հարմարավետ լոֆերներ՝ առանց քուղերի։ Հիանալի համադրվում են ինչպես ջինսերի, այնպես էլ դասական տաբատների հետ։"
+                description: "Ստեղծված է հատուկ նրանց համար, ովքեր սիրում են ամռան շոգին հաստ նասկիով դուրս գալ բակ՝ նարդի խաղալու։ Քուղ կապելու կարիք չկա։"
             },
             {
                 id: 4,
-                name: "Velvet Noir Stiletto",
-                category: "Երեկոյան",
-                material: "Լաքապատ կաշի",
-                colorName: "Սև",
-                colorHex: "#1C1917",
+                name: "Անտեսանելի չստացված ժամադրության կրունկ",
+                category: "Երեկոյան շքեղ",
+                material: "Հայելային լաք",
+                colorName: "Գիշերային սև",
+                colorHex: "#18181B",
                 price: 35000,
                 sizes: [36, 37, 38, 39, 40],
-                badge: "Սահմանափակ",
+                badge: "Վտանգավոր բարձր",
                 image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80",
-                description: "Կանացի նրբագեղ բարձրակրունկ կոշիկներ՝ կայուն կրունկով և փափուկ կաշվե ներդիրով՝ երեկոյան կերպարն ամբողջացնելու համար։"
+                description: "Այս կոշիկներով քայլելիս ցանկացած մայթ վերածվում է նորաձևության պոդիումի։ Զգուշացում․ բարձրության վախ ունեցողներին խորհուրդ չի տրվում։"
             },
             {
                 id: 5,
-                name: "Highland Chelsea Boot",
-                category: "Կիսաճտքավոր",
-                material: "Ջրակայուն կաշի",
-                colorName: "Մուգ շագանակագույն",
+                name: "Ցեխից չվախեցող տրակտոր-բոտինկա",
+                category: "Ամենագնաց կիսաճտքավոր",
+                material: "Զրահապատ կաշի",
+                colorName: "Անտառային շագանակագույն",
                 colorHex: "#4A2E1B",
                 price: 44000,
                 sizes: [38, 39, 40, 41, 42, 43, 44, 45],
-                badge: "Պրեմիում",
+                badge: "4x4 Տակացու",
                 image: "https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=800&q=80",
-                description: "Դասական Չելսի կիսաճտքավոր կոշիկներ՝ առաձգական կողային ներդիրներով և հաստ, չսահող տակացուով։"
+                description: "Եթե քաղաքում անձրև է ու լճակներ են գոյացել, սրանցով կարող ես հանգիստ անցնել անգամ Սևանի ափով։ Ջուրը ներս չի մտնում, միայն նախանձ հայացքները։"
             },
             {
                 id: 6,
-                name: "CloudStep Minimal Sneaker",
-                category: "Ամենօրյա",
-                material: "Փափուկ էկո-կաշի",
-                colorName: "Կաթնագույն",
-                colorHex: "#FAF8F5",
+                name: "Առաջին իսկ ջրափոսից կեղտոտվող սպիտակ կեդ",
+                category: "Ամենօրյա ուրախ",
+                material: "Ձյունաճերմակ էկո-կաշի",
+                colorName: "Կուրացնող սպիտակ",
+                colorHex: "#FFFFFF",
                 price: 26000,
                 sizes: [36, 37, 38, 39, 40, 41, 42],
-                badge: null,
+                badge: "Մաքրասերների համար",
                 image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=80",
-                description: "Մինիմալիստական ոճի սպիտակ կեդեր, որոնք սազում են ցանկացած հագուստի հետ։ Առանձնանում են թեթևությամբ։"
+                description: "Հենց դուրս ես գալիս շքամուտքից, ամբողջ քաղաքի փոշին սիրահարվում է այս կոշիկներին։ Հավաքածուի մեջ մտնում է անսահման համբերություն։"
             },
             {
                 id: 7,
-                name: "Royal Derby Nero",
-                category: "Դասական",
-                material: "Հարթ բնական կաշի",
-                colorName: "Սև",
-                colorHex: "#18181B",
+                name: "Բանկից վարկ վերցնելու պաշտոնական դերբի",
+                category: "Դասական ճռռան",
+                material: "Լուրջ դեմքով կաշի",
+                colorName: "Խիստ սև",
+                colorHex: "#09090B",
                 price: 39500,
                 sizes: [40, 41, 42, 43, 44],
-                badge: null,
+                badge: "Սոլիդ տեսք",
                 image: "https://images.unsplash.com/photo-1449505278894-297fdb3edbc1?auto=format&fit=crop&w=800&q=80",
-                description: "Խիստ և էլեգանտ սև դերբիներ՝ ձեռքի կարով և ամուր կաշվե ներբանով։"
+                description: "Հագնում ես ու միանգամից թվում է, թե 3 հատ գործարան ունես։ Բանկի աշխատակիցները միանգամից հարգանքով են բարևում։"
             },
             {
                 id: 8,
-                name: "AeroPulse Pro Trainer",
-                category: "Սպորտային",
-                material: "Տեքստիլ և պոլիուրեթան",
-                colorName: "Կապույտ / Նարնջագույն",
-                colorHex: "#1E3A8A",
+                name: "Տիեզերական զբոսանքի նեոնային բոտաս",
+                category: "Վազքի հրթիռ",
+                material: "Այլմոլորակային գործվածք",
+                colorName: "Ֆոսֆորային կանաչ",
+                colorHex: "#10B981",
                 price: 31000,
                 sizes: [37, 38, 39, 40, 41, 42, 43, 44, 45],
-                badge: "Նորույթ",
+                badge: "Գիշերը լուսավորում է",
                 image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=800&q=80",
-                description: "Ժամանակակից սպորտային կոշիկներ՝ բարձր օդափոխությամբ և դինամիկ դիզայնով։"
+                description: "Այնքան վառ է, որ մութ փողոցում լապտերի կարիք չես ունենա։ Անգամ թաղի շներն են զարմացած նայում։"
             }
         ];
 
-        // 2. Ֆիլտրերի և զամբյուղի վիճակ (State)
-        const CATEGORIES = ["Բոլորը", "Դասական", "Սպորտային", "Ամենօրյա", "Երեկոյան", "Կիսաճտքավոր"];
+        const CATEGORIES = [
+            "Բոլորը",
+            "Դասական ճռռան",
+            "Վազքի հրթիռ",
+            "Տնային տապչկա",
+            "Երեկոյան շքեղ",
+            "Ամենագնաց կիսաճտքավոր",
+            "Ամենօրյա ուրախ"
+        ];
         const ALL_SIZES = [36, 37, 38, 39, 40, 41, 42, 43, 44, 45];
 
         let state = {
             selectedCategory: "Բոլորը",
             selectedSize: null,
-            selectedCardSizes: {}, // Stores quick-selected size per product card: { productId: size }
-            cart: [] // { productId, name, price, size, image, quantity }
+            selectedCardSizes: {},
+            cart: []
         };
 
-        // Initialize default selected size for each card (first available size)
         SHOES_DATA.forEach(shoe => {
             state.selectedCardSizes[shoe.id] = shoe.sizes[0];
         });
 
-        // Format currency in AMD
         function formatAMD(amount) {
             return amount.toLocaleString('en-US') + ' ֏';
         }
 
-        // 3. Render Filter Buttons
         function renderFilters() {
-            // Render Categories (Կոշիկի ձևերը)
             const catContainer = document.getElementById('category-filters');
             catContainer.innerHTML = CATEGORIES.map(cat => {
                 const isActive = state.selectedCategory === cat;
                 return `
                     <button onclick="setCategoryFilter('${cat}')"
-                        class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 ${
+                        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black border-2 border-ink transition-all ${
                             isActive 
-                            ? 'bg-charcoal text-cream shadow-sm' 
-                            : 'bg-cream hover:bg-sand text-charcoal border border-stone-200/80'
+                            ? 'bg-tangerine text-white shadow-[3px_3px_0px_#18181B] -translate-y-0.5' 
+                            : 'bg-paper hover:bg-banana text-ink'
                         }">
                         ${cat}
                     </button>
                 `;
             }).join('');
 
-            // Render Sizes (Կոշիկի համարները 36-45)
             const sizeContainer = document.getElementById('size-filters');
             sizeContainer.innerHTML = ALL_SIZES.map(size => {
                 const isActive = state.selectedSize === size;
                 return `
                     <button onclick="setSizeFilter(${size})"
-                        class="w-11 h-11 rounded-xl text-sm font-bold transition-all duration-200 flex items-center justify-center ${
+                        class="w-11 h-11 rounded-xl text-sm font-black border-2 border-ink transition-all flex items-center justify-center ${
                             isActive
-                            ? 'bg-cognac text-white shadow-md scale-105'
-                            : 'bg-cream hover:bg-sand text-charcoal border border-stone-200/80'
+                            ? 'bg-electric text-white shadow-[3px_3px_0px_#18181B] scale-105'
+                            : 'bg-paper hover:bg-banana text-ink'
                         }">
                         ${size}
                     </button>
                 `;
             }).join('');
 
-            // Toggle Clear Size button
             const clearSizeBtn = document.getElementById('clear-size-btn');
-            if (state.selectedSize !== null) {
-                clearSizeBtn.classList.remove('hidden');
-            } else {
-                clearSizeBtn.classList.add('hidden');
-            }
+            clearSizeBtn.classList.toggle('hidden', state.selectedSize === null);
         }
 
         function setCategoryFilter(category) {
@@ -694,35 +662,28 @@
             applyFilters();
         }
 
-        // 4. Filter, Sort & Render Product Grid
         function applyFilters() {
             const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
             const sortBy = document.getElementById('sort-select').value;
 
             let filtered = SHOES_DATA.filter(shoe => {
-                // Category match
                 const matchesCategory = state.selectedCategory === "Բոլորը" || shoe.category === state.selectedCategory;
-                // Size match
                 const matchesSize = state.selectedSize === null || shoe.sizes.includes(state.selectedSize);
-                // Search query match
                 const matchesSearch = !searchQuery || 
                     shoe.name.toLowerCase().includes(searchQuery) ||
                     shoe.category.toLowerCase().includes(searchQuery) ||
-                    shoe.colorName.toLowerCase().includes(searchQuery) ||
-                    shoe.material.toLowerCase().includes(searchQuery);
+                    shoe.description.toLowerCase().includes(searchQuery);
 
                 return matchesCategory && matchesSize && matchesSearch;
             });
 
-            // Sorting
             if (sortBy === 'price-asc') {
                 filtered.sort((a, b) => a.price - b.price);
             } else if (sortBy === 'price-desc') {
                 filtered.sort((a, b) => b.price - a.price);
             }
 
-            // Update count text
-            document.getElementById('results-count').textContent = `Ցուցադրված է ${filtered.length} մոդել`;
+            document.getElementById('results-count').textContent = `Գտնվել է ${filtered.length} զավեշտալի զույգ`;
 
             const grid = document.getElementById('product-grid');
             const emptyState = document.getElementById('empty-state');
@@ -737,65 +698,53 @@
             emptyState.classList.add('hidden');
 
             grid.innerHTML = filtered.map(shoe => {
-                // If user filtered by a specific size, auto-select that size on the card
                 if (state.selectedSize && shoe.sizes.includes(state.selectedSize)) {
                     state.selectedCardSizes[shoe.id] = state.selectedSize;
                 }
                 const activeSize = state.selectedCardSizes[shoe.id];
 
                 return `
-                    <article class="shoe-card bg-white rounded-3xl border border-stone-200/80 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col">
-                        <!-- Image Container -->
-                        <div class="relative aspect-[4/3] bg-sand overflow-hidden cursor-pointer" onclick="openQuickView(${shoe.id})">
+                    <article class="funny-card bg-white rounded-3xl border-3 border-ink overflow-hidden flex flex-col">
+                        <div class="relative aspect-[4/3] bg-banana overflow-hidden cursor-pointer border-b-3 border-ink" onclick="openQuickView(${shoe.id})">
                             <img src="${shoe.image}" 
-                                 onerror="this.src='https://placehold.co/600x450/F2EDE4/1C1917?text=${encodeURIComponent(shoe.name)}'"
+                                 onerror="this.src='https://placehold.co/600x450/FEF08A/18181B?text=${encodeURIComponent(shoe.name)}'"
                                  alt="${shoe.name}" 
-                                 class="shoe-img w-full h-full object-cover transition-transform duration-500">
+                                 class="shoe-img w-full h-full object-cover transition-transform duration-300">
                             
-                            <!-- Category & Promo Badges -->
                             <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                                <span class="px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-xs text-[11px] font-bold text-charcoal shadow-xs">
+                                <span class="px-2.5 py-1 rounded-lg bg-banana border-2 border-ink text-[11px] font-black text-ink">
                                     ${shoe.category}
                                 </span>
                                 ${shoe.badge ? `
-                                    <span class="px-2.5 py-1 rounded-lg bg-cognac text-white text-[11px] font-bold shadow-xs">
+                                    <span class="px-2.5 py-1 rounded-lg bg-tangerine text-white border-2 border-ink text-[11px] font-black">
                                         ${shoe.badge}
                                     </span>
                                 ` : ''}
                             </div>
-
-                            <!-- Quick View Icon Button -->
-                            <button onclick="event.stopPropagation(); openQuickView(${shoe.id})" title="Մանրամասն դիտում"
-                                class="absolute bottom-3 right-3 w-9 h-9 rounded-xl bg-white/95 hover:bg-charcoal hover:text-white text-charcoal flex items-center justify-center shadow-md transition-colors">
-                                <i data-lucide="eye" class="w-4 h-4"></i>
-                            </button>
                         </div>
 
-                        <!-- Card Content -->
                         <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
                             <div>
-                                <div class="flex items-center justify-between gap-2 text-xs text-stone mb-1">
-                                    <span class="flex items-center gap-1.5">
-                                        <span class="w-2.5 h-2.5 rounded-full border border-stone-300" style="background-color: ${shoe.colorHex}"></span>
-                                        ${shoe.colorName}
-                                    </span>
+                                <div class="flex items-center gap-1.5 text-xs font-bold text-ink/70 mb-1">
+                                    <span class="w-3 h-3 rounded-full border-2 border-ink" style="background-color: ${shoe.colorHex}"></span>
+                                    <span>${shoe.colorName}</span>
                                 </div>
-                                <h3 onclick="openQuickView(${shoe.id})" class="text-base font-extrabold text-charcoal hover:text-cognac cursor-pointer transition-colors">
+                                <h3 onclick="openQuickView(${shoe.id})" class="text-base font-black text-ink hover:text-tangerine cursor-pointer leading-snug">
                                     ${shoe.name}
                                 </h3>
-                                <p class="text-lg font-extrabold text-cognac mt-1">${formatAMD(shoe.price)}</p>
+                                <p class="text-xl font-black text-electric mt-1">${formatAMD(shoe.price)}</p>
                             </div>
 
-                            <!-- Quick Size Selector on Card (Համարի արագ ընտրություն) -->
+                            <!-- Համարի ընտրություն քարտի վրա -->
                             <div>
-                                <span class="text-[11px] font-semibold text-stone block mb-1.5">Ընտրեք համարը՝</span>
+                                <span class="text-[11px] font-black text-ink/70 block mb-1.5">Ոտքիդ համարը՝</span>
                                 <div class="flex flex-wrap gap-1.5">
                                     ${shoe.sizes.map(sz => `
                                         <button onclick="selectCardSize(${shoe.id}, ${sz})"
-                                            class="w-8 h-8 rounded-lg text-xs font-bold transition-all ${
+                                            class="w-8 h-8 rounded-lg text-xs font-black border-2 border-ink transition-all ${
                                                 activeSize === sz
-                                                ? 'bg-charcoal text-cream shadow-xs'
-                                                : 'bg-cream hover:bg-sand text-charcoal border border-stone-200'
+                                                ? 'bg-banana text-ink shadow-[2px_2px_0px_#18181B]'
+                                                : 'bg-paper hover:bg-banana/50 text-ink'
                                             }">
                                             ${sz}
                                         </button>
@@ -803,11 +752,9 @@
                                 </div>
                             </div>
 
-                            <!-- Add to Cart Button -->
                             <button onclick="addToCart(${shoe.id}, state.selectedCardSizes[${shoe.id}])"
-                                class="w-full py-3 rounded-xl bg-charcoal hover:bg-cognac text-cream text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 shadow-xs">
-                                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-                                <span>Ավելացնել զամբյուղ (${activeSize})</span>
+                                class="neo-btn w-full py-3 rounded-xl bg-tangerine hover:bg-electric text-white text-xs sm:text-sm font-black border-2 border-ink flex items-center justify-center gap-2">
+                                <span>🛍️ Գցել տոպրակը (${activeSize})</span>
                             </button>
                         </div>
                     </article>
@@ -822,7 +769,7 @@
             applyFilters();
         }
 
-        // 5. Quick View Modal Logic
+        // Quick View Modal
         let quickViewSelectedSize = null;
 
         function openQuickView(productId) {
@@ -835,48 +782,46 @@
             const modal = document.getElementById('quick-view-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            lucide.createIcons();
         }
 
         function renderQuickViewContent(shoe) {
             const content = document.getElementById('quick-view-content');
             content.innerHTML = `
-                <div class="bg-sand aspect-square md:aspect-auto h-full">
+                <div class="bg-banana aspect-square md:aspect-auto h-full border-b-3 md:border-b-0 md:border-r-3 border-ink">
                     <img src="${shoe.image}" 
-                         onerror="this.src='https://placehold.co/600x600/F2EDE4/1C1917?text=${encodeURIComponent(shoe.name)}'"
+                         onerror="this.src='https://placehold.co/600x600/FEF08A/18181B?text=${encodeURIComponent(shoe.name)}'"
                          alt="${shoe.name}" 
                          class="w-full h-full object-cover">
                 </div>
-                <div class="p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
                     <div>
-                        <span class="inline-block px-3 py-1 rounded-lg bg-sand text-cognac text-xs font-bold mb-2">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-banana border-2 border-ink text-ink text-xs font-black mb-2">
                             ${shoe.category}
                         </span>
-                        <h3 class="text-2xl font-extrabold text-charcoal">${shoe.name}</h3>
-                        <p class="text-2xl font-extrabold text-cognac mt-1">${formatAMD(shoe.price)}</p>
+                        <h3 class="text-2xl font-black text-ink">${shoe.name}</h3>
+                        <p class="text-2xl font-black text-tangerine mt-1">${formatAMD(shoe.price)}</p>
 
-                        <p class="text-sm text-stone leading-relaxed mt-4">
-                            ${shoe.description}
+                        <p class="text-sm font-bold text-ink/80 leading-relaxed mt-3 bg-paper p-3 rounded-2xl border-2 border-ink/15">
+                            «${shoe.description}»
                         </p>
 
-                        <div class="mt-4 pt-4 border-t border-stone-100 space-y-1.5 text-xs text-charcoal">
-                            <p><span class="text-stone font-medium">Նյութը՝</span> <strong>${shoe.material}</strong></p>
-                            <p><span class="text-stone font-medium">Գույնը՝</span> <strong>${shoe.colorName}</strong></p>
+                        <div class="mt-3 space-y-1 text-xs font-bold text-ink">
+                            <p>🧵 Նյութը՝ <span class="text-electric">${shoe.material}</span></p>
+                            <p>🎨 Երանգը՝ <span class="text-electric">${shoe.colorName}</span></p>
                         </div>
 
-                        <!-- Size Picker -->
-                        <div class="mt-6">
+                        <div class="mt-5">
                             <div class="flex items-center justify-between mb-2">
-                                <span class="text-xs font-bold uppercase tracking-wider text-charcoal">Ընտրեք համարը (Չափսը)</span>
-                                <button onclick="closeQuickView(); toggleSizeGuideModal();" class="text-xs text-cognac font-semibold hover:underline">Չափսերի աղյուսակ</button>
+                                <span class="text-xs font-black uppercase text-ink">Ընտրիր համարը</span>
+                                <button onclick="closeQuickView(); toggleSizeGuideModal();" class="text-xs text-tangerine font-black underline">Չափսերի գուշակություն</button>
                             </div>
                             <div class="flex flex-wrap gap-2">
                                 ${shoe.sizes.map(sz => `
                                     <button onclick="updateQuickViewSize(${shoe.id}, ${sz})"
-                                        class="w-11 h-11 rounded-xl text-sm font-bold transition-all ${
+                                        class="w-11 h-11 rounded-xl text-sm font-black border-2 border-ink transition-all ${
                                             quickViewSelectedSize === sz
-                                            ? 'bg-cognac text-white shadow-md'
-                                            : 'bg-cream hover:bg-sand text-charcoal border border-stone-200'
+                                            ? 'bg-electric text-white shadow-[3px_3px_0px_#18181B]'
+                                            : 'bg-paper hover:bg-banana text-ink'
                                         }">
                                         ${sz}
                                     </button>
@@ -886,9 +831,8 @@
                     </div>
 
                     <button onclick="addToCart(${shoe.id}, quickViewSelectedSize); closeQuickView();"
-                        class="w-full py-4 rounded-2xl bg-charcoal hover:bg-cognac text-cream font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-lg">
-                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-                        <span>Ավելացնել զամբյուղ — ${quickViewSelectedSize} համար</span>
+                        class="neo-btn w-full py-4 rounded-2xl bg-tangerine hover:bg-electric text-white font-black text-sm border-2 border-ink">
+                        🚀 Գցել Արտակի տոպրակը — ${quickViewSelectedSize} համար
                     </button>
                 </div>
             `;
@@ -900,7 +844,6 @@
             const shoe = SHOES_DATA.find(s => s.id === productId);
             renderQuickViewContent(shoe);
             applyFilters();
-            lucide.createIcons();
         }
 
         function closeQuickView() {
@@ -909,7 +852,7 @@
             modal.classList.remove('flex');
         }
 
-        // 6. Shopping Cart Logic (Զամբյուղ)
+        // Shopping Cart Logic
         function addToCart(productId, size) {
             const shoe = SHOES_DATA.find(s => s.id === productId);
             if (!shoe) return;
@@ -929,7 +872,7 @@
             }
 
             updateCartUI();
-            showToast(`«${shoe.name}» (${size} համար) ավելացվեց զամբյուղում`);
+            showToast(`«${shoe.name}» (${size} համար) հայտնվեց տոպրակում 🛍️`);
         }
 
         function changeCartQuantity(index, delta) {
@@ -949,11 +892,7 @@
             const totalItems = state.cart.reduce((sum, item) => sum + item.quantity, 0);
             const totalPrice = state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
-            // Badge count
-            const badge = document.getElementById('cart-badge');
-            badge.textContent = totalItems;
-            badge.classList.add('scale-125');
-            setTimeout(() => badge.classList.remove('scale-125'), 200);
+            document.getElementById('cart-badge').textContent = totalItems;
 
             const container = document.getElementById('cart-items-container');
             const footer = document.getElementById('cart-footer');
@@ -961,57 +900,50 @@
             if (state.cart.length === 0) {
                 container.innerHTML = `
                     <div class="h-full flex flex-col items-center justify-center text-center py-12">
-                        <div class="w-16 h-16 rounded-2xl bg-sand text-stone flex items-center justify-center mb-4">
-                            <i data-lucide="shopping-bag" class="w-8 h-8"></i>
-                        </div>
-                        <p class="text-base font-bold text-charcoal">Ձեր զամբյուղը դատարկ է</p>
-                        <p class="text-xs text-stone mt-1 max-w-xs">Ընտրեք Ձեզ դուր եկած կոշիկը և համարը տեսականուց։</p>
+                        <div class="text-6xl mb-4">🧦</div>
+                        <p class="text-lg font-black text-ink">Տոպրակդ դատարկ է, ինչպես աշխատավարձից 3 օր անց</p>
+                        <p class="text-xs font-bold text-ink/70 mt-1 max-w-xs">Ընտրիր մի զույգ կոշիկ, որ Արտակը չտխրի։</p>
                     </div>
                 `;
                 footer.classList.add('hidden');
-                lucide.createIcons();
                 return;
             }
 
             footer.classList.remove('hidden');
 
             container.innerHTML = state.cart.map((item, idx) => `
-                <div class="flex gap-4 p-3.5 rounded-2xl bg-cream border border-stone-200/80">
-                    <img src="${item.image}" alt="${item.name}" class="w-20 h-20 rounded-xl object-cover bg-sand shrink-0">
+                <div class="flex gap-3.5 p-3.5 rounded-2xl bg-white border-2 border-ink shadow-[4px_4px_0px_#18181B]">
+                    <img src="${item.image}" alt="${item.name}" class="w-18 h-18 w-20 h-20 rounded-xl object-cover border-2 border-ink shrink-0">
                     <div class="flex-1 min-w-0">
                         <div class="flex items-start justify-between gap-2">
-                            <h4 class="text-sm font-bold text-charcoal truncate">${item.name}</h4>
-                            <button onclick="removeCartItem(${idx})" class="text-stone hover:text-red-600 transition-colors">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
+                            <h4 class="text-xs sm:text-sm font-black text-ink leading-tight">${item.name}</h4>
+                            <button onclick="removeCartItem(${idx})" class="text-tangerine font-black text-xs hover:scale-110">✖</button>
                         </div>
-                        <p class="text-xs text-stone mt-0.5">Համարը՝ <strong class="text-charcoal">${item.size}</strong></p>
-                        <div class="flex items-center justify-between mt-3">
-                            <span class="text-sm font-extrabold text-cognac">${formatAMD(item.price * item.quantity)}</span>
-                            <div class="flex items-center gap-2 bg-white rounded-lg border border-stone-200 px-2 py-1">
-                                <button onclick="changeCartQuantity(${idx}, -1)" class="w-5 h-5 flex items-center justify-center text-charcoal hover:text-cognac font-bold">-</button>
-                                <span class="text-xs font-bold w-4 text-center">${item.quantity}</span>
-                                <button onclick="changeCartQuantity(${idx}, 1)" class="w-5 h-5 flex items-center justify-center text-charcoal hover:text-cognac font-bold">+</button>
+                        <p class="text-xs font-bold text-electric mt-1">Համարը՝ ${item.size}</p>
+                        <div class="flex items-center justify-between mt-2.5">
+                            <span class="text-sm font-black text-ink">${formatAMD(item.price * item.quantity)}</span>
+                            <div class="flex items-center gap-2 bg-banana rounded-lg border-2 border-ink px-2 py-0.5">
+                                <button onclick="changeCartQuantity(${idx}, -1)" class="font-black text-ink">-</button>
+                                <span class="text-xs font-black w-4 text-center">${item.quantity}</span>
+                                <button onclick="changeCartQuantity(${idx}, 1)" class="font-black text-ink">+</button>
                             </div>
                         </div>
                     </div>
                 </div>
             `).join('');
 
-            // Shipping calculation (Free over 25,000 AMD)
             const shippingEl = document.getElementById('cart-shipping');
             let finalTotal = totalPrice;
             if (totalPrice >= 25000) {
-                shippingEl.textContent = "Անվճար";
-                shippingEl.className = "font-semibold text-emerald-700";
+                shippingEl.textContent = "Անվճար 🛵";
+                shippingEl.className = "font-black text-mint";
             } else {
-                shippingEl.textContent = "1,000 ֏";
-                shippingEl.className = "font-semibold text-charcoal";
+                shippingEl.textContent = "1,000 ֏ (Բենզինի փող)";
+                shippingEl.className = "font-black text-tangerine";
                 finalTotal += 1000;
             }
 
             document.getElementById('cart-total').textContent = formatAMD(finalTotal);
-            lucide.createIcons();
         }
 
         function toggleCartDrawer() {
@@ -1034,11 +966,10 @@
             const address = document.getElementById('customer-address').value.trim();
 
             if (!name || !phone || !address) {
-                showToast("Խնդրում ենք լրացնել անունը, հեռախոսահամարը և հասցեն");
+                showToast("Է՜, անունդ, համարդ ու հասցեդ գրիր, Արտակը գուշակ չէ 😅");
                 return;
             }
 
-            // Clear cart and inputs
             state.cart = [];
             document.getElementById('customer-name').value = "";
             document.getElementById('customer-phone').value = "";
@@ -1046,10 +977,9 @@
             updateCartUI();
             toggleCartDrawer();
 
-            showToast(`Շնորհակալություն, ${name}։ Արտակի խանութը շուտով կկապվի Ձեզ հետ։`);
+            showToast(`Ապրես, ${name}։ Արտակը արդեն կապում է կոշիկներիդ քուղերը, շուտով կզանգի 📞`);
         }
 
-        // 7. Size Guide Modal & Toast Notification
         function toggleSizeGuideModal() {
             const modal = document.getElementById('size-guide-modal');
             modal.classList.toggle('hidden');
@@ -1061,14 +991,13 @@
             const toast = document.getElementById('toast-box');
             document.getElementById('toast-message').textContent = message;
 
-            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.remove('translate-y-28', 'opacity-0');
             clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => {
-                toast.classList.add('translate-y-24', 'opacity-0');
-            }, 3500);
+                toast.classList.add('translate-y-28', 'opacity-0');
+            }, 4000);
         }
 
-        // Initialize app on load
         window.addEventListener('DOMContentLoaded', () => {
             renderFilters();
             applyFilters();
